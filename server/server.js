@@ -3,6 +3,9 @@ const express = require('express');
 const connectDB = require('./config/db');
 const setupSwagger = require('./config/swagger');
 const authRoutes = require('./routes/authRoutes');
+const photoRoutes = require('./routes/photoRoutes');
+const userRoutes = require('./routes/userRoutes');
+const path = require('path');
 
 const app = express();
 
@@ -12,6 +15,9 @@ connectDB();
 setupSwagger(app);
 
 app.use('/api/auth', authRoutes);
+app.use('/api/photos', photoRoutes);
+app.use('/api/users', userRoutes);
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/', (req, res) => {
   res.send("Auth Microservice is live!");
