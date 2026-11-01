@@ -2,6 +2,7 @@ const User = require('../models/User');
 const crypto = require('crypto');
 const sendEmail = require('../utils/sendEmail');
 
+
 const registerUser = async (req, res) => {
   try {
     // 1. Let's log the incoming data so we can see what Swagger is actually sending!
@@ -21,8 +22,15 @@ const registerUser = async (req, res) => {
 
     const newUser = new User({ name, email, password });
     await newUser.save();
-    
-    res.status(201).json({ message: "User registered successfully!" });
+
+    res.status(201).json({
+      message: "User registered successfully!",
+      user: {
+        id: newUser._id,
+        name: newUser.name,
+        email: newUser.email
+      }
+    });
   } catch (error) {
     console.log("Error in registerUser:", error);
     res.status(500).json({ message: "Server error during registration." });
@@ -60,7 +68,7 @@ const loginUser = async (req, res) => {
 const forgotPassword = async (req, res) => {
   try {
     const user = await User.findOne({ email: req.body.email });
-    
+
     if (!user) {
       return res.status(404).json({ message: "User not found with this email" });
     }
@@ -74,7 +82,7 @@ const forgotPassword = async (req, res) => {
     try {
       await sendEmail({
         email: user.email,
-        subject: 'AI Gallery Password Reset Token',
+        subject: 'AI Photo Gallery Password Reset Token',
         message: message,
       });
 
@@ -122,4 +130,27 @@ const logoutUser = (req, res) => {
   res.status(200).json({ message: "Logged out successfully!" });
 };
 
-module.exports = { registerUser, loginUser, forgotPassword, resetPassword, logoutUser };
+// Add this function to fetch the current user's profile
+const getMe = async (req, res) => {
+  try {
+    // req.user should be set by your authMiddleware
+    const user = await User.findById(req.user.id).select('-password');
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    console.error("Error fetching user profile:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+// A single exports block that includes all functions!
+module.exports = {
+  registerUser,
+  loginUser,
+  forgotPassword,
+  resetPassword,
+  logoutUser,
+  getMe
+};

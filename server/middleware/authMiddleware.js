@@ -11,4 +11,5 @@ const checkUser = (req, res, next) => {
   next(); // Pass control to the controller
 };
 
-module.exports = { checkUser };
+// Export the function directly so authRoutes can use it as 'authMiddleware'
+module.exports = checkUser;

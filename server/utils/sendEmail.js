@@ -12,7 +12,7 @@ const sendEmail = async (options) => {
 
   // 2. Define the email details
   const mailOptions = {
-    from: `AI Gallery Support <${process.env.EMAIL_USER}>`,
+    from: `AI Photo Gallery Support <${process.env.EMAIL_USER}>`,
     to: options.email,
     subject: options.subject,
     text: options.message,

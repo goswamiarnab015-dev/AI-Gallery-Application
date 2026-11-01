@@ -7,6 +7,8 @@ const {
   resetPassword,
   logoutUser 
 } = require('../controllers/authController');
+const { getMe } = require('../controllers/authController');
+const authMiddleware = require('../middleware/authMiddleware');
 
 /**
  * @swagger
@@ -104,5 +106,7 @@ router.post('/login', loginUser);
 router.post('/forgot-password', forgotPassword);
 router.put('/reset-password/:token', resetPassword);
 router.post('/logout', logoutUser);
+router.get('/me', authMiddleware, getMe);
+router.get('/profile', authMiddleware, getMe);
 
 module.exports = router;

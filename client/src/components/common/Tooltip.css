@@ -1,0 +1,28 @@
+.tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip__tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 50;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.tooltip:hover > .tooltip__tip,
+.tooltip:focus-within > .tooltip__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

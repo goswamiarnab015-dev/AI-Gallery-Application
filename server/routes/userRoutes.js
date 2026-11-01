@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getUserProfile, updateUserProfile, changePassword } = require('../controllers/userController');
-const { checkUser } = require('../middleware/authMiddleware');
+const checkUser = require('../middleware/authMiddleware');
 
 /**
  * @swagger

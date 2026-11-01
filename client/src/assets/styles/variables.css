@@ -1,0 +1,46 @@
+/*
+ * Design tokens — edit here to re-skin the whole app.
+ * Dark charcoal surfaces + safety-yellow accent (the original identity).
+ */
+:root {
+  /* Colors */
+  --color-bg: #0f0f0e;
+  --color-surface: #181816;
+  --color-surface-alt: #20201d;
+  --color-steel: #2c2c28;
+  --color-line: #34342f;
+  --color-text: #ecebe4;
+  --color-text-muted: #9a988c;
+
+  --color-accent: #f5b400; /* safety yellow */
+  --color-accent-hover: #ffc425;
+  --color-accent-ink: #141414;
+  --color-accent-soft: rgba(245, 180, 0, 0.12);
+  --color-accent-border: rgba(245, 180, 0, 0.4);
+
+  --color-signal: #ff5a1f; /* favourite marker */
+  --color-ok: #7bd389;
+  --color-ok-soft: rgba(123, 211, 137, 0.1);
+  --color-danger: #ff5c5c;
+  --color-danger-soft: rgba(255, 92, 92, 0.1);
+
+  /* Typography */
+  --font-display: 'Archivo', 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Shape & depth */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --shadow-accent: 0 10px 28px -12px rgba(245, 180, 0, 0.35);
+
+  /* Dividers — solid yellow everywhere */
+  --divider-size: 3px;
+  --divider: var(--divider-size) solid var(--color-accent);
+
+  /* Layout */
+  --nav-height: 64px;
+  --container: 1240px;
+  --transition: 0.18s ease;
+}

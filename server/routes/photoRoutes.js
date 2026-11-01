@@ -54,10 +54,14 @@ const upload = multer({ storage });
  *                 description: Select an image file to upload
  *               userId:
  *                 type: string
+ *                 description: Valid MongoDB User ID
+ *                 example: 651a2b3c4d5e6f7a8b9c0d1e
  *               title:
  *                 type: string
+ *                 example: ""
  *               description:
  *                 type: string
+ *                 example: ""
  *     responses:
  *       201:
  *         description: Photo uploaded successfully

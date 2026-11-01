@@ -1,0 +1,10 @@
+.upload-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.upload-panel__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

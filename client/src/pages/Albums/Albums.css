@@ -1,0 +1,40 @@
+.album-alert {
+  margin-bottom: 16px;
+}
+
+.album-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+.album-back:hover {
+  color: var(--color-accent);
+}
+
+/* Album description + tour details under the album title */
+.album-description {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.album-upload {
+  margin-bottom: 20px;
+}
+
+.album-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+.album-toolbar__count {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}

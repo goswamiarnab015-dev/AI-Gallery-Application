@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Photo = require('../models/Photo');
 
 // 1. Upload a new photo from system file
@@ -12,6 +13,11 @@ const uploadPhoto = async (req, res) => {
 
     if (!userId) {
       return res.status(400).json({ message: "userId is required." });
+    }
+
+    // Validate that the userId is a correct MongoDB ObjectId
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(400).json({ message: "Invalid userId format. Must be a valid 24-character MongoDB ObjectId." });
     }
 
     const photoUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
@@ -30,9 +36,6 @@ const uploadPhoto = async (req, res) => {
     res.status(500).json({ message: "Server error during photo upload" });
   }
 };
-
-
-
 
 // 2. View Gallery (Get all photos for a specific user)
 const getUserPhotos = async (req, res) => {
@@ -88,7 +91,6 @@ const deletePhoto = async (req, res) => {
     if (!photo) {
       return res.status(404).json({ message: "Photo not found" });
     }
-    // Note: In a production app, we would also trigger a function here to delete the actual image file from your cloud storage bucket!
     res.status(200).json({ message: "Photo deleted successfully" });
   } catch (error) {
     console.error("Error deleting photo:", error);

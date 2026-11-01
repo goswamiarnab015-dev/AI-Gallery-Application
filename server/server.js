@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const cors = require("cors");
 const connectDB = require('./config/db');
 const setupSwagger = require('./config/swagger');
 const authRoutes = require('./routes/authRoutes');
@@ -8,7 +9,7 @@ const userRoutes = require('./routes/userRoutes');
 const path = require('path');
 
 const app = express();
-
+app.use(cors());
 app.use(express.json());
 
 connectDB();

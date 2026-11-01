@@ -1,0 +1,7 @@
+.album-control {
+  display: grid;
+  gap: 8px;
+}
+.album-control .btn {
+  justify-self: start;
+}
