@@ -1,16 +1,14 @@
 const User = require('../models/User');
 const crypto = require('crypto');
 const sendEmail = require('../utils/sendEmail');
+const generateToken = require('../utils/generateToken');
+const toPublicUser = require('../utils/publicUser');
 
 
 const registerUser = async (req, res) => {
   try {
-    // 1. Let's log the incoming data so we can see what Swagger is actually sending!
-    console.log("Incoming request body:", req.body);
-
     const { name, email, password } = req.body;
 
-    // 2. Add this safety check!
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Please provide name, email, and password." });
     }
@@ -25,11 +23,8 @@ const registerUser = async (req, res) => {
 
     res.status(201).json({
       message: "User registered successfully!",
-      user: {
-        id: newUser._id,
-        name: newUser.name,
-        email: newUser.email
-      }
+      token: generateToken(newUser._id),
+      user: toPublicUser(newUser, req)
     });
   } catch (error) {
     console.log("Error in registerUser:", error);
@@ -53,11 +48,8 @@ const loginUser = async (req, res) => {
 
     res.status(200).json({
       message: "Login successful!",
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email
-      }
+      token: generateToken(user._id),
+      user: toPublicUser(user, req)
     });
   } catch (error) {
     console.error("Error in loginUser:", error);
@@ -130,22 +122,20 @@ const logoutUser = (req, res) => {
   res.status(200).json({ message: "Logged out successfully!" });
 };
 
-// Add this function to fetch the current user's profile
+// Fetch the current user's profile (req.user is set by authMiddleware)
 const getMe = async (req, res) => {
   try {
-    // req.user should be set by your authMiddleware
-    const user = await User.findById(req.user.id).select('-password');
+    const user = await User.findById(req.user.id);
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
-    res.status(200).json(user);
+    res.status(200).json(toPublicUser(user, req));
   } catch (error) {
     console.error("Error fetching user profile:", error);
     res.status(500).json({ message: "Server error" });
   }
 };
 
-// A single exports block that includes all functions!
 module.exports = {
   registerUser,
   loginUser,

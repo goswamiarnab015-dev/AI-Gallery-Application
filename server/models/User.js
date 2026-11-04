@@ -16,6 +16,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  avatar: {
+    type: String, // file name inside uploads/avatars
+    default: ''
+  },
   resetPasswordToken: String,
   resetPasswordExpire: Date
 }, {

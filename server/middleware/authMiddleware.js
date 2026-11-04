@@ -1,15 +1,33 @@
-const checkUser = (req, res, next) => {
-  // Look for the ID in the custom header 'x-user-id'
-  const userId = req.headers['x-user-id']; 
-  
-  if (!userId) {
-    return res.status(401).json({ message: "Unauthorized: No User ID provided in headers" });
-  }
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
-  // Attach it to the request object
-  req.user = { id: userId }; 
-  next(); // Pass control to the controller
+// Reads "Authorization: Bearer <token>", verifies it, and sets req.user.id
+const checkUser = async (req, res, next) => {
+  try {
+    const [scheme, token] = (req.headers.authorization || '').split(' ');
+    if (scheme !== 'Bearer' || !token) {
+      return res.status(401).json({ message: 'Unauthorized: please log in.' });
+    }
+
+    let payload;
+    try {
+      payload = jwt.verify(token, process.env.JWT_SECRET);
+    } catch {
+      return res.status(401).json({ message: 'Your session has expired. Please log in again.' });
+    }
+
+    // Reject tokens that belong to an account that was deleted
+    const exists = await User.exists({ _id: payload.id });
+    if (!exists) {
+      return res.status(401).json({ message: 'This account no longer exists.' });
+    }
+
+    req.user = { id: String(payload.id) };
+    next();
+  } catch (error) {
+    console.error('Auth middleware error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
 };
 
-// Export the function directly so authRoutes can use it as 'authMiddleware'
 module.exports = checkUser;

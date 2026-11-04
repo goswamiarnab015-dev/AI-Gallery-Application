@@ -18,6 +18,10 @@ const photoSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  isFavorite: {
+    type: Boolean,
+    default: false
+  },
   aiTags: {
     type: [String], // Python will fill this array later!
     default: []
