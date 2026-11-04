@@ -1,11 +1,12 @@
+import api from '../api';
 import { ALBUMS_KEY_PREFIX, GENERAL_ALBUM_ID, COLLEGE_ALBUM_ID } from '@/utils/constants';
 
 /**
  * Album storage.
  *
- * The backend has no album endpoints yet, so albums are saved per user in the
- * browser (localStorage). Only this file knows that — to move albums to the
- * server later, replace `read` / `write` with API calls and keep the same shape:
+ * Albums are saved on the server (GET/PUT /api/albums/:userId). A copy is also
+ * kept per user in the browser (localStorage) as a fast cache, so the page
+ * shows instantly and still works if the server is briefly unreachable.
  *
  *   { albums: [{ id, name, description, kind, locked, location?, date? }],
  *     assignments: { [photoId]: albumId } }       // no entry = "General"
@@ -45,6 +46,7 @@ const withRequiredAlbums = (albums) => {
 };
 
 export const albumService = {
+  /** Fast local copy (used for the first paint and as an offline cache). */
   read(userId) {
     try {
       const parsed = JSON.parse(localStorage.getItem(storageKey(userId)) || 'null');
@@ -63,5 +65,18 @@ export const albumService = {
     } catch {
       throw new Error('Your albums could not be saved in this browser. Check that storage is not full or blocked.');
     }
+  },
+
+  /** The saved copy on the server, or null when the server has nothing for this user yet. */
+  async load(userId) {
+    const { data } = await api.get(`/albums/${userId}`);
+    if (data && Array.isArray(data.albums) && data.assignments && typeof data.assignments === 'object') {
+      return { albums: withRequiredAlbums(data.albums), assignments: data.assignments };
+    }
+    return null;
+  },
+
+  async save(userId, data) {
+    await api.put(`/albums/${userId}`, { albums: data.albums, assignments: data.assignments });
   },
 };

@@ -1,11 +1,11 @@
 .photo-card {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  margin-bottom: 16px;
+  min-width: 0;
   padding: 0;
   overflow: hidden;
-  break-inside: avoid;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
@@ -13,24 +13,33 @@
   cursor: pointer;
   transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
-.photo-card:hover {
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-accent);
-  transform: translateY(-2px);
-}
 
+/* Fixed-shape tile: every photo fills it, cropped to fit, so rows stay even */
 .photo-card__media {
+  position: relative;
   display: block;
+  width: 100%;
+  aspect-ratio: var(--tile-ratio, 4 / 3);
   overflow: hidden;
   background: var(--color-surface-alt);
 }
 .photo-card__media img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.4s ease;
 }
-.photo-card:hover .photo-card__media img {
-  transform: scale(1.03);
+
+/* Hover effects only on devices that really hover (no "stuck" lift after a tap) */
+@media (hover: hover) {
+  .photo-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-accent);
+    transform: translateY(-2px);
+  }
+  .photo-card:hover .photo-card__media img {
+    transform: scale(1.03);
+  }
 }
 
 .photo-card__fav {
@@ -54,11 +63,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-width: 0;
   padding: 10px 12px;
   border-top: 1px solid var(--color-line);
 }
 
 .photo-card__title {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   font-size: 13px;
   font-weight: 500;
@@ -73,4 +85,18 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-accent);
+}
+
+/* Small phone tiles: keep just the title so it never gets squeezed */
+@media (max-width: 560px) {
+  .photo-card__tag {
+    display: none;
+  }
+  .photo-card__meta {
+    padding: 8px 10px;
+  }
+  .photo-card__fav {
+    top: 8px;
+    right: 8px;
+  }
 }

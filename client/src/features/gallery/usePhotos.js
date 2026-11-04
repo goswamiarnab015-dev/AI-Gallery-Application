@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useContext } from 'react';
 import { photoService } from '@/services/endpoints/photo.service';
-import { AuthContext } from '@/store/AuthContext';
+import { AuthContext } from '@/store/auth-context';
 
 /** Loads the signed-in user's photos from the backend. */
 export default function usePhotos() {

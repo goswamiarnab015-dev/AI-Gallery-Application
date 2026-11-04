@@ -7,6 +7,7 @@ import Albums from '@/pages/Albums/Albums';
 import AlbumDetail from '@/pages/Albums/AlbumDetail';
 import Profile from '@/pages/Profile/Profile';
 import EditProfile from '@/pages/Profile/EditProfile';
+import Settings from '@/pages/Settings/Settings';
 import PageWrapper from '@/components/layout/PageWrapper';
 import ProtectedRoute from '@/features/auth/ProtectedRoute';
 
@@ -26,6 +27,7 @@ export default function AppRoutes() {
           <Route path="/albums/:albumId" element={<AlbumDetail />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/profile/edit" element={<EditProfile />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -5,13 +5,7 @@ const api = axios.create({ baseURL: API_URL, timeout: 20000 });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);
-
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-    // Attach the custom header required by your backend authMiddleware
-    config.headers['x-user-id'] = token;
-  }
-
+  if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
@@ -20,8 +14,9 @@ api.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
 
-    // Expired / invalid session → sign the user out.
-    if (status === 401 && localStorage.getItem(TOKEN_KEY)) {
+    // Missing / expired / invalid session → sign the user out.
+    // (Wrong passwords come back as 400, so they never trigger this.)
+    if (status === 401) {
       localStorage.removeItem(TOKEN_KEY);
       window.dispatchEvent(new Event('auth:logout'));
     }

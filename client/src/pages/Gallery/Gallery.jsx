@@ -13,6 +13,22 @@ import useAISearch from '@/features/ai-search/useAISearch';
 import { topTags } from '@/utils/formatters';
 import './Gallery.css';
 
+const SIZE_KEY = 'gallery-tile-size';
+const SIZES = [
+  { id: 'sm', label: 'S', name: 'Small' },
+  { id: 'md', label: 'M', name: 'Medium' },
+  { id: 'lg', label: 'L', name: 'Large' },
+];
+
+const readSize = () => {
+  try {
+    const saved = localStorage.getItem(SIZE_KEY);
+    return SIZES.some((s) => s.id === saved) ? saved : 'md';
+  } catch {
+    return 'md';
+  }
+};
+
 export default function Gallery() {
   const [params] = useSearchParams();
   const { photos, loading, error, refresh, upload, remove, toggleFavorite } = usePhotos();
@@ -21,7 +37,17 @@ export default function Gallery() {
   const [selected, setSelected] = useState(null);
   const [filter, setFilter] = useState('all');
   const [showUpload, setShowUpload] = useState(false);
+  const [size, setSize] = useState(readSize);
   const searchRef = useRef(null);
+
+  const changeSize = (id) => {
+    setSize(id);
+    try {
+      localStorage.setItem(SIZE_KEY, id);
+    } catch {
+      /* the choice just won't be remembered */
+    }
+  };
 
   // /gallery?view=search focuses the AI search field.
   useEffect(() => {
@@ -103,13 +129,30 @@ export default function Gallery() {
 
       <div className="gallery-toolbar">
         <span className="gallery-toolbar__count">{loading ? 'Loading…' : countLabel}</span>
-        <div className="gallery-toolbar__filters" role="group" aria-label="Filter photos">
-          <Button size="sm" variant={filter === 'all' ? 'primary' : 'outline'} onClick={() => setFilter('all')}>
-            All
-          </Button>
-          <Button size="sm" variant={filter === 'fav' ? 'primary' : 'outline'} onClick={() => setFilter('fav')}>
-            Favourites
-          </Button>
+        <div className="gallery-toolbar__controls">
+          <div className="gallery-toolbar__filters" role="group" aria-label="Filter photos">
+            <Button size="sm" variant={filter === 'all' ? 'primary' : 'outline'} onClick={() => setFilter('all')}>
+              All
+            </Button>
+            <Button size="sm" variant={filter === 'fav' ? 'primary' : 'outline'} onClick={() => setFilter('fav')}>
+              Favourites
+            </Button>
+          </div>
+          <div className="gallery-toolbar__sizes" role="group" aria-label="Photo size">
+            {SIZES.map((s) => (
+              <Button
+                key={s.id}
+                size="sm"
+                variant={size === s.id ? 'primary' : 'outline'}
+                aria-pressed={size === s.id}
+                aria-label={`${s.name} photos`}
+                title={`${s.name} photos`}
+                onClick={() => changeSize(s.id)}
+              >
+                {s.label}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -117,6 +160,7 @@ export default function Gallery() {
         photos={visible}
         loading={loading}
         onOpen={setSelected}
+        size={size}
         emptyTitle={emptyTitle}
         emptyText={emptyText}
         emptyAction={

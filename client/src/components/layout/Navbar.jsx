@@ -13,6 +13,7 @@ const PRIVATE_LINKS = [
   { to: '/gallery', label: 'Gallery', icon: 'grid' },
   { to: '/albums', label: 'Albums', icon: 'folder' },
   { to: '/profile', label: 'My Profile', icon: 'user' },
+  { to: '/settings', label: 'Settings', icon: 'edit' },
 ];
 
 const linkClass = ({ isActive }) => `navbar__link${isActive ? ' is-active' : ''}`;

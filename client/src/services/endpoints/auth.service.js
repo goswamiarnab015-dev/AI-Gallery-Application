@@ -1,6 +1,7 @@
 import api from '../api';
-import { PROFILE_ENDPOINT } from '@/utils/constants';
 import { normalizeUser } from '@/utils/normalize';
+
+const PROFILE_ENDPOINT = '/users/me';
 
 const withUser = (data) => ({ ...data, user: normalizeUser(data?.user) });
 
@@ -15,17 +16,13 @@ export const authService = {
     return withUser(data);
   },
 
-  /** Current user's profile. Accepts `{ user }` or a plain user object. */
+  /** Current user's profile. */
   async me() {
-    const { data } = await api.get('/auth/me');
+    const { data } = await api.get(PROFILE_ENDPOINT);
     return normalizeUser(data?.user ?? data);
   },
 
-  /**
-   * Update the current user's profile.
-   * Sent as multipart/form-data: name, email and (optional) avatar file.
-   * Requires backend support — see README → "Backend requirements".
-   */
+  /** Update name, email and (optional) avatar — sent as multipart/form-data. */
   async updateProfile({ name, email, avatar }) {
     const form = new FormData();
     form.append('name', name);
@@ -33,5 +30,13 @@ export const authService = {
     if (avatar) form.append('avatar', avatar);
     const { data } = await api.put(PROFILE_ENDPOINT, form);
     return { user: normalizeUser(data?.user ?? data), token: data?.token };
+  },
+
+  async changePassword(currentPassword, newPassword) {
+    await api.put(`${PROFILE_ENDPOINT}/change-password`, { currentPassword, newPassword });
+  },
+
+  async deleteAccount(password) {
+    await api.delete(PROFILE_ENDPOINT, { data: { password } });
   },
 };

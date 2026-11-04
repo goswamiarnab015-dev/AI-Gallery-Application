@@ -1,8 +1,7 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { authService } from '@/services/endpoints/auth.service';
 import { TOKEN_KEY, USER_KEY } from '@/utils/constants';
-
-export const AuthContext = createContext(null);
+import { AuthContext } from './auth-context';
 
 const readStoredUser = () => {
   try {
@@ -21,15 +20,16 @@ export function AuthProvider({ children }) {
     setUser(u);
   }, []);
 
-const persist = useCallback(
-  ({ user: u }) => {
-    if (!u) {
-      throw new Error('User information was not received from the server.');
-    }
-    saveUser(u);
-  },
-  [saveUser]
-);
+  const persist = useCallback(
+    ({ user: u, token }) => {
+      if (!u) {
+        throw new Error('User information was not received from the server.');
+      }
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      saveUser(u);
+    },
+    [saveUser]
+  );
 
   const login = useCallback(
     async (email, password) => persist(await authService.login(email, password)),
@@ -41,13 +41,13 @@ const persist = useCallback(
     [persist]
   );
 
-const logout = useCallback(() => {
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(USER_KEY);
-  setUser(null);
-}, []);
+  const logout = useCallback(() => {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+    setUser(null);
+  }, []);
 
-  /** Re-fetch the profile from the backend (GET /auth/me). */
+  /** Re-fetch the profile from the backend (GET /users/me). */
   const refreshUser = useCallback(async () => {
     const fresh = await authService.me();
     if (fresh) setUser((prev) => {

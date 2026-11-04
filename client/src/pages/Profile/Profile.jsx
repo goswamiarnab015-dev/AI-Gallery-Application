@@ -19,8 +19,8 @@ export default function Profile() {
     if (location.state?.notice) navigate(location.pathname, { replace: true, state: null });
   }, [location.state, location.pathname, navigate]);
 
-  // Pull the latest profile from the backend (GET /auth/me). If the endpoint
-  // isn't available, the details saved at sign-in are shown instead.
+  // Pull the latest profile from the backend (GET /users/me). If the request
+  // fails, the details saved at sign-in are shown instead.
   useEffect(() => {
     refreshUser().catch(() => {});
   }, [refreshUser]);
@@ -39,9 +39,14 @@ export default function Profile() {
         title="My Profile"
         subtitle="View and manage your account information."
         actions={
-          <Button as={Link} to="/profile/edit">
-            <Icon name="edit" size={14} /> Edit profile
-          </Button>
+          <>
+            <Button as={Link} to="/settings" variant="outline">
+              Settings
+            </Button>
+            <Button as={Link} to="/profile/edit">
+              <Icon name="edit" size={14} /> Edit profile
+            </Button>
+          </>
         }
       />
 

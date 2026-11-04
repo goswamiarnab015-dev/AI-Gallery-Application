@@ -24,3 +24,22 @@
   display: flex;
   gap: 6px;
 }
+
+.gallery-toolbar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-toolbar__sizes {
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 560px) {
+  .gallery-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

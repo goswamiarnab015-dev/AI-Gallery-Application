@@ -46,7 +46,7 @@ export default function Albums({ scope = 'all' }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { photos, loading, error, refresh } = usePhotos();
-  const { albums, createAlbum, updateAlbum, deleteAlbum } = useAlbums(photos);
+  const { albums, createAlbum, updateAlbum, deleteAlbum, syncError } = useAlbums(photos);
 
   const [dialog, setDialog] = useState(null); // { type: 'create' | 'edit' | 'delete', album? }
   const [notice, setNotice] = useState(location.state?.notice || '');
@@ -93,6 +93,12 @@ export default function Albums({ scope = 'all' }) {
           <Alert type="success" onClose={() => setNotice('')}>
             {notice}
           </Alert>
+        </div>
+      )}
+
+      {syncError && (
+        <div className="album-alert">
+          <Alert type="error">{syncError}</Alert>
         </div>
       )}
 

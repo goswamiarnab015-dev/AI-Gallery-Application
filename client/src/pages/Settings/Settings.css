@@ -1,0 +1,23 @@
+.settings-stack {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 720px;
+}
+
+.settings-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-danger {
+  border-color: var(--color-danger);
+}
+
+.settings-danger p {
+  margin: 0 0 1rem;
+}
